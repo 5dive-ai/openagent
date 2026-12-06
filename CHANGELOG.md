@@ -660,7 +660,7 @@ already-shipped `lib/provenance.js`.
   runs mid-string, and truncates the overflow line by width. **ASCII/Latin text
   (including typographic dashes, arrows, curly quotes, and ellipses) takes the
   original code path unchanged, so English/accented cards stay byte-identical**
-  (verified on marcus). Surfaced by a Russian card whose bio spilled over the
+  (verified on marcus). Surfaced by a ru card whose bio spilled over the
   edge.
 
 ## [0.32.0] — write the card in any language (system-font fallback)
