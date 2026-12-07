@@ -197,6 +197,19 @@ t("a 5dive pack imports with openagent (GNU tar, ./ paths, directory entries)", 
   assert.match(r.out, /kept avatar\.png, CLAUDE\.md beside the persona/);
 });
 
+t("the kept-files note lists extras in the same order whatever order tar packed them", () => {
+  const dir = tmp();
+  const { stage } = fiveDivePack(dir);
+  for (const first of [["./CLAUDE.md", "./avatar.png"], ["./avatar.png", "./CLAUDE.md"]]) {
+    const out = path.join(dir, `order-${first[0].slice(2)}.tar.gz`);
+    const p = spawnSync("tar", ["-czf", out, "-C", stage, ...first, "./manifest.json", "./persona.yaml", "./memory", "./skills"]);
+    assert.strictEqual(p.status, 0, String(p.stderr));
+    const r = run(["import", out, "--to=claude-code", "--project", "/work/app"], { home: tmp() });
+    assert.strictEqual(r.code, 0, r.out);
+    assert.match(r.out, /kept avatar\.png, CLAUDE\.md beside the persona/);
+  }
+});
+
 t("a 5dive pack -> openagent import -> export round-trips byte for byte (all but the manifest's time and source)", () => {
   const dir = tmp();
   const { out } = fiveDivePack(dir);
